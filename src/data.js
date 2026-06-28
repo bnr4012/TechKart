@@ -116,7 +116,36 @@ const products=[
   name:"Smart TV",
   price:"₹54,999",
   discount:"28% OFF"
+},
+{
+  id:16,
+  image:"https://w7.pngwing.com/pngs/676/866/png-transparent-panasonic-led-backlit-lcd-high-definition-television-1080p-smart-tv-smart-tv-thumbnail.png",
+  name:"Smart TV",
+  price:"₹54,999",
+  discount:"28% OFF"
+},
+{
+  id:16,
+  image:"https://w7.pngwing.com/pngs/676/866/png-transparent-panasonic-led-backlit-lcd-high-definition-television-1080p-smart-tv-smart-tv-thumbnail.png",
+  name:"Smart TV",
+  price:"₹54,999",
+  discount:"28% OFF"
+},
+{
+  id:16,
+  image:"https://w7.pngwing.com/pngs/676/866/png-transparent-panasonic-led-backlit-lcd-high-definition-television-1080p-smart-tv-smart-tv-thumbnail.png",
+  name:"Smart TV",
+  price:"₹54,999",
+  discount:"28% OFF"
+},
+{
+  id:16,
+  image:"https://w7.pngwing.com/pngs/676/866/png-transparent-panasonic-led-backlit-lcd-high-definition-television-1080p-smart-tv-smart-tv-thumbnail.png",
+  name:"Smart TV",
+  price:"₹54,999",
+  discount:"28% OFF"
 }
+
 
     
 ]
