@@ -13,6 +13,9 @@ function App() {
     const[selectedBrand,setselectedBrand]=useState("All");
     const [sortBy,setSortBy]=useState("default");
     const [count,setCount]=useState(0);
+    const [dark,setDark]=useState(false);
+    const [showWishlistPanel,setShowWishlistPanel]=useState(false);
+
 
   function addToCart(products){
     const existingItem = cartItems.find(item=>item.id === products.id);
@@ -91,6 +94,9 @@ function App() {
 //we neesd to convert the set nto array
 //[... spread  operator]
  //actually data is not in the react file ok
+
+  const wishlistedProducts = products.filter(p => wishList.includes(p.id));
+
   return (
 
 
@@ -102,7 +108,7 @@ function App() {
   
 
 
-    <>
+    <div className={dark ? "dark-theme" : "white-theme"}>
       
 
       <nav className="navbar">
@@ -129,35 +135,6 @@ function App() {
           />
         </div>
 
-        
-        <div className="nav-sort">
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="sort-select"
-          >
-            <option value="default">Sort By</option>
-            <option value="price-low-high">Price: Low → High</option>
-            <option value="price-high-low">Price: High → Low</option>
-            <option value="name-a-z">Name: A → Z</option>
-            <option value="name-z-a">Name: Z → A</option>
-          </select>
-        </div>
-
-        {/* Brand Filter */}
-        <div className="nav-brand">
-          <select
-            value={selectedBrand}
-            onChange={(e) => setselectedBrand(e.target.value)}
-            className="brand-select"
-          >
-            <option value="All">All Brands</option>
-            {allbrands.filter(Boolean).map(brand => (
-              <option key={brand} value={brand}>{brand}</option>
-            ))}
-          </select>
-        </div>
-
         <div className="nav-buttons">
           <a href="#" className="signin">
             Sign In
@@ -166,6 +143,15 @@ function App() {
           <button className="shop-btn">
             Shop Now
           </button>
+
+          <button className="theme-toggle-btn" onClick={()=>setDark(!dark)}>
+            {dark ? "☀️" : "🌙"}
+          </button>
+
+          <div className="wishlist-wrapper" onClick={() => setShowWishlistPanel(!showWishlistPanel)}>
+            <span className="wishlist-icon">❤️</span>
+            {wishList.length > 0 && <span className="wishlist-badge">{wishList.length}</span>}
+          </div>
 
           
           <div className="cart-wrapper">
@@ -185,6 +171,31 @@ function App() {
       </div>
 
       </nav>
+
+      {showWishlistPanel && (
+        <div className="wishlist-panel">
+          <div className="wishlist-panel-header">
+            <h3>My Wishlist ({wishList.length})</h3>
+            <button className="wishlist-close-btn" onClick={() => setShowWishlistPanel(false)}>✕</button>
+          </div>
+          {wishlistedProducts.length === 0 ? (
+            <p className="wishlist-empty">Your wishlist is empty</p>
+          ) : (
+            <div className="wishlist-items">
+              {wishlistedProducts.map(item => (
+                <div key={item.id} className="wishlist-item">
+                  <img src={item.image} alt={item.name} className="wishlist-item-img" />
+                  <div className="wishlist-item-info">
+                    <p className="wishlist-item-name">{item.name}</p>
+                    <p className="wishlist-item-price">{item.price}</p>
+                  </div>
+                  <button className="wishlist-remove-btn" onClick={() => onToggleWishlist(item.id)}>🗑️</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       
 
@@ -265,9 +276,40 @@ function App() {
 
       </section>
 
+      <section className="filter-section">
+        <div className="filter-controls">
+          <div className="filter-sort">
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="sort-select"
+            >
+              <option value="default">Sort By</option>
+              <option value="price-low-high">Price: Low → High</option>
+              <option value="price-high-low">Price: High → Low</option>
+              <option value="name-a-z">Name: A → Z</option>
+              <option value="name-z-a">Name: Z → A</option>
+            </select>
+          </div>
+
+          <div className="filter-brand">
+            <select
+              value={selectedBrand}
+              onChange={(e) => setselectedBrand(e.target.value)}
+              className="brand-select"
+            >
+              <option value="All">All Brands</option>
+              {allbrands.filter(Boolean).map(brand => (
+                <option key={brand} value={brand}>{brand}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </section>
+
       
 
-      <section className="products-grid">
+        <section className="products-grid">
        {
          filterProducts.map((data) => (
           <ProductCard 
@@ -367,10 +409,11 @@ function App() {
         /> */}
 
       </section>
-    </>
+    </div>
   );
 }
 
 export default App;
+
 
 
